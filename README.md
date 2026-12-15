@@ -31,7 +31,7 @@ this project save you time for implementing panels and for refactoring your code
 * [Meli Payamak](https://www.melipayamak.com)
 * [Mediana](https://mediana.ir)
 * [Ghasedak Sms](https://ghasedak.me)
-* [Faraz Sms](https://farazsms.com/)
+* [Faraz Sms](https://farazsms.com/) ([web service docs](https://docs.farazsms.com))
 * [Nik Sms](https://niksms.com/)
 * [Sms1](https://sms1.ir/)
 * [Sapak](https://sapak.me/)

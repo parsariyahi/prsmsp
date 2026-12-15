@@ -21,11 +21,10 @@ class FarazSms(ABCSmsPanel):
 
     def _response_parser(self, resp: requests.Response) -> Response:
         status_code = int(resp.status_code)
-        try: 
+        try:
             real_response = json.loads(resp.text)
         except Exception:
             real_response = resp.text
-
 
         return Response(status_code, real_response)
 
@@ -38,28 +37,28 @@ class FarazSms(ABCSmsPanel):
         :param message: the message you want to send
         :type message: str
 
-        :param originator: the originator that you want to send your message
+        :param originator: the sender line number
         :type originator: str
 
         :rtype Response
         :return: The requests response
         """
 
-        url = "https://api2.ippanel.com/api/v1/sms/send/webservice/single"
+        url = "https://api.iranpayamak.com/ws/v1/sms/simple"
 
         data = {
-            "receptor": [receptor],
-            "message": message,
-            "originator": originator,
+            "text": message,
+            "recipients": [receptor],
+            "line_number": originator,
+            "number_format": "english",
         }
 
         headers = {
             "Accept": "application/json",
             "Content-Type": "application/json",
-            "apikey": self.auth.api_key,
+            "Api-Key": self.auth.api_key,
         }
 
-        resp = requests.post(url, data=data, headers=headers)
+        resp = requests.post(url, headers=headers, json=data)
 
         return self._response_parser(resp)
-
